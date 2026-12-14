@@ -2,6 +2,4 @@
 # ~/.bash_profile
 #
 
-if [ -e ~/.bashrc ]; then
-    source ~/.bashrc
-fi
+[ -e ~/.bashrc ] && source ~/.bashrc

@@ -1,27 +1,10 @@
-[[ $- != *i* ]] && return # dont load .bashrc config on not interactive shells like ssh
-# PS1='\u \W\ $ ' # Config initial prompt
+[[ $- != *i* ]] && return # don't load config in non-interactive shells (ssh, scripts)
 
-# Paths
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.cache/.bun/bin:$PATH"
-export PATH="$HOME/.cargo/bin/:$PATH"
-export PATH="$HOME/.local/share/npm/bin:$PATH"
-
-# Basic Alias
-alias ls='ls --color=auto'
-alias lsa='ls -a --color=auto'
-
-# Code Editor
-alias h='helix'
-
-# Lazygit
-alias lg='lazygit'
-
-# Starship
-eval "$(starship init bash)"
-
-# Zoxide
-eval "$(zoxide init bash)"
-
-# opencode
-export PATH=/home/antoinepdev/.opencode/bin:$PATH
+# Load shell modules in this order. Each one is optional, so a missing module is skipped.
+# - paths before tools: `command -v` needs PATH already set
+# - local last: lets ~/.bashrc.local override the rest
+for _module in paths aliases tools local; do
+  _file="$HOME/.config/bash/$_module.sh"
+  [ -r "$_file" ] && . "$_file"
+done
+unset _module _file
